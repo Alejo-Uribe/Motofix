@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nuevo Pedido</title>
+</head>
+<body>
+    <h1>📝 Nuevo Pedido</h1>
+
+    <form th:action="@{/pedidos/guardar}" th:object="${pedido}" method="post">
+
+        <label>Cliente:</label>
+        <select th:field="*{cliente}" required>
+            <option value="">Seleccione un cliente</option>
+            <option th:each="c : ${clientes}" 
+                    th:value="${c}" 
+                    th:text="${c.nombre}">
+            </option>
+        </select>
+        <br><br>
+
+        <label>Producto:</label>
+        <select th:field="*{producto}" required>
+            <option value="">Seleccione un producto</option>
+            <option th:each="p : ${productos}" 
+                    th:value="${p}" 
+                    th:text="${p.nombre}">
+            </option>
+        </select>
+        <br><br>
+
+        <label>Cantidad:</label>
+        <input type="number" th:field="*{cantidad}" min="1" required>
+        <br><br>
+
+        <label>Fecha:</label>
+        <input type="date" th:field="*{fecha}" required>
+        <br><br>
+
+        <button type="submit">💾 Guardar Pedido</button>
+    </form>
+
+    <br>
+    <a th:href="@{/pedidos}">⬅ Volver a la lista</a>
+
+</body>
+</html>
+

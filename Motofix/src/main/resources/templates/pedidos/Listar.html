@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Pedidos</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <h1>🧾 Lista de Pedidos</h1>
+
+    <a th:href="@{/pedidos/nuevo}">➕ Nuevo Pedido</a>
+    <a th:href="@{/clientes}">👥 Ver Clientes</a>
+    <a th:href="@{/productos}">📦 Ver Productos</a>
+
+    <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Cliente</th>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Fecha</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="pedido : ${pedidos}">
+                <td th:text="${pedido.id}"></td>
+                <td th:text="${pedido.cliente.nombre}"></td>
+                <td th:text="${pedido.producto.nombre}"></td>
+                <td th:text="${pedido.cantidad}"></td>
+                <td th:text="${pedido.fecha}"></td>
+                <td>
+                    <a th:href="@{'/pedidos/eliminar/' + ${pedido.id}}" 
+                       onclick="return confirm('¿Seguro que deseas eliminar este pedido?')">
+                        🗑️ Eliminar
+                    </a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>
